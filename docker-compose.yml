@@ -1,0 +1,14 @@
+services:
+  chimera-core:
+    build: .
+    image: chimera-core:latest
+    container_name: chimera-core
+    user: appuser
+    volumes:
+      # Persistent Ledger (Lethal Trifecta Exception)
+      - ./ledger_data:/app/ledger
+    environment:
+      - PYTHONUNBUFFERED=1
+    read_only: true # Enforce Read-Only Root Filesystem (optional highly secure mode)
+    tmpfs:
+      - /tmp # Python needs /tmp

@@ -1,0 +1,22 @@
+# Git
+.git
+.gitignore
+
+# Environment & Secrets
+.env
+.venv
+.python-version
+
+# Build artifacts
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+
+# Local Dev
+.vscode
+.cursor
+*.md
+specs/
+research/
+skills/

@@ -1,9 +1,12 @@
 {
 	"servers": {
-		"tenxfeedbackanalytics": {
-			"url": "https://mcppulse.10academy.org/proxy",
-			"type": "http"
+		"filesystem": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@modelcontextprotocol/server-filesystem",
+				"/path/to/allowed/directory"
+			]
 		}
-	},
-	"inputs": []
+	}
 }

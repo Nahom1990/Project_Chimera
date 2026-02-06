@@ -58,6 +58,17 @@ flowchart TD
     MoltBookSync[MoltBook-Sync Worker: Peer Moderation]
     HITL[Human-in-the-Loop: /staging Approval]
     Ledger[PostgreSQL: Intent Ledger]
+
+  ## Security & Financial Constraints
+
+  **Prompt Injection Mitigation:**
+  The Judge will enforce a 'System Prompt' isolation layer, inspecting all Worker outputs for signs of prompt injection or malicious instructions before any output is passed to the Planner or external systems. This ensures that only sanitized, policy-compliant content is allowed to propagate, reducing the risk of agent drift or external manipulation.
+
+  **Wallet Guardrails:**
+  All Coinbase AgentKit transactions are capped at $10 USD equivalent per transaction. Any transaction request exceeding this threshold will require explicit, signed Human-in-the-Loop (HITL) approval from the Lead Architect. This prevents unauthorized or excessive spending and enforces financial discipline.
+
+  **Input Sanitization:**
+  All external data ingested from OpenClaw forums or other agent networks must be sanitized and validated before being injected into the Planner's context. This includes stripping or neutralizing potentially harmful instructions, scripts, or malformed data, ensuring the integrity and safety of the agent's reasoning process.
     Memory[Weaviate: Semantic Memory]
     Execution[Final Execution]
 
